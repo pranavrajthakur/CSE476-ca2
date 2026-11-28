@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJ // Advanced Neural Desktop Assistant v3.0</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+    <!-- Grid scanline overlay for futuristic holographic feel -->
+    <div class="cyber-overlay"></div>
+    <div class="ambient-glow"></div>
+
+    <div class="app-container">
+        <!-- HEADER HUD -->
+        <header class="hud-header">
+            <div class="hud-brand">
+                <div class="logo-pulse"></div>
+                <div class="brand-text">
+                    <h1>JJ <span>AI</span> <small class="ver-tag">v3.0</small></h1>
+                    <span class="subtext">HANDS-FREE WAKE WORD ACTIVE // "HEY JJ"</span>
+                </div>
+            </div>
+
+            <div class="hud-center-status">
+                <div class="status-badge" id="system-status">
+                    <span class="status-dot"></span>
+                    <span class="status-label">ALL PROTOCOLS OPTIMAL</span>
+                </div>
+                <div class="clock-display" id="hud-clock">00:00:00</div>
+            </div>
+
+            <div class="hud-actions">
+                <button class="hud-btn" id="btn-quick-playpause" title="Play / Pause Video">⏯️ PAUSE</button>
+                <button class="hud-btn" id="btn-quick-fullscreen" title="Fullscreen">⛶ EXPAND</button>
+                <button class="hud-btn" id="btn-quick-screenshot" title="Take Screenshot">📸 SCREENSHOT</button>
+                <button class="hud-btn" id="btn-quick-clean" title="Free RAM">🧹 BOOST RAM</button>
+                <button class="hud-btn" id="btn-quick-desktop" title="Show Desktop">🪟 DESKTOP</button>
+                <button class="hud-btn hud-btn-danger" id="btn-quick-lock" title="Lock PC">🔒 LOCK</button>
+            </div>
+        </header>
+
+        <!-- MAIN INTERFACE -->
+        <main class="hud-main">
+            <!-- LEFT PANEL: LAPTOP TELEMETRY -->
+            <section class="telemetry-panel">
+                <div class="panel-header">
+                    <h3>// HARDWARE TELEMETRY</h3>
+                    <span class="panel-tag">LIVE</span>
+                </div>
+
+                <!-- CPU GAUGE -->
+                <div class="telemetry-card">
+                    <div class="card-info">
+                        <span class="card-label">CPU CORE LOAD</span>
+                        <span class="card-value" id="val-cpu">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="bar-cpu" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- RAM GAUGE -->
+                <div class="telemetry-card">
+                    <div class="card-info">
+                        <span class="card-label">MEMORY RAM USAGE</span>
+                        <span class="card-value" id="val-ram">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill ram-fill" id="bar-ram" style="width: 0%"></div>
+                    </div>
+                    <div class="card-subtext" id="val-ram-sub">0 GB / 0 GB</div>
+                </div>
+
+                <!-- BATTERY GAUGE -->
+                <div class="telemetry-card">
+                    <div class="card-info">
+                        <span class="card-label">BATTERY HEALTH</span>
+                        <span class="card-value" id="val-battery">--%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill bat-fill" id="bar-battery" style="width: 0%"></div>
+                    </div>
+                    <div class="card-subtext" id="val-bat-state">Checking power status...</div>
+                </div>
+
+                <!-- BRIGHTNESS -->
+                <div class="telemetry-card">
+                    <div class="card-info">
+                        <span class="card-label">DISPLAY BRIGHTNESS</span>
+                        <span class="card-value" id="val-brightness">--%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="hud-slider" id="slider-brightness">
+                </div>
+
+                <!-- NETWORK -->
+                <div class="telemetry-card network-card">
+                    <div class="net-row">
+                        <span class="net-label">HOST:</span>
+                        <span class="net-val" id="val-hostname">LAPTOP</span>
+                    </div>
+                    <div class="net-row">
+                        <span class="net-label">LOCAL IP:</span>
+                        <span class="net-val" id="val-ip">127.0.0.1</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CENTER PANEL: ARC REACTOR & VOICE CORE -->
+            <section class="core-panel">
+                <!-- ARC REACTOR VISUALIZER -->
+                <div class="reactor-container">
+                    <div class="reactor-outer-ring"></div>
+                    <div class="reactor-middle-ring"></div>
+                    <div class="reactor-inner-ring"></div>
+                    <div class="reactor-core" id="reactor-core">
+                        <div class="core-glow"></div>
+                        <div class="core-symbol">JJ</div>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC VOICE WAVEFORM -->
+                <div class="waveform-container" id="waveform">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+
+                <!-- AI CORE STATE -->
+                <div class="core-state-badge" id="ai-state">STANDBY // READY FOR "HEY JJ"</div>
+
+                <!-- VOICE INTERACTION BUTTON -->
+                <div class="voice-controls">
+                    <button class="voice-btn" id="btn-mic">
+                        <svg class="mic-icon" viewBox="0 0 24 24">
+                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                        </svg>
+                        <span id="mic-text">SAY "HEY JJ" OR PRESS SPACE</span>
+                    </button>
+                </div>
+
+                <!-- COMMAND PROMPT INPUT -->
+                <form class="command-bar" id="command-form">
+                    <span class="terminal-prefix">></span>
+                    <input type="text" id="command-input" placeholder="Say 'Hey JJ' or type any task..." autocomplete="off">
+                    <button type="submit" class="send-btn">EXECUTE</button>
+                </form>
+            </section>
+
+            <!-- RIGHT PANEL: CONSOLE FEED & QUICK MATRIX -->
+            <section class="activity-panel">
+                <div class="panel-header">
+                    <h3>// COMMAND MATRIX & FEED</h3>
+                </div>
+
+                <!-- CONSOLE CHAT LOG -->
+                <div class="transcript-feed" id="transcript-feed">
+                    <div class="feed-msg ai-msg">
+                        <span class="msg-author">JJ</span>
+                        <div class="msg-body">Neural systems fully integrated. Hands-free wake word 'Hey JJ' is active. AI Agents Curriculum (Units I - IV) loaded. How may I serve you, Sir?</div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS GRID -->
+                <div class="matrix-grid">
+                    <button class="matrix-btn" data-cmd="open chrome">
+                        <span class="matrix-icon">🌐</span>
+                        <span>Chrome</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="open vs code">
+                        <span class="matrix-icon">💻</span>
+                        <span>VS Code</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="play trending music on youtube">
+                        <span class="matrix-icon">🎵</span>
+                        <span>Music</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="open downloads">
+                        <span class="matrix-icon">📂</span>
+                        <span>Downloads</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="weather in Delhi">
+                        <span class="matrix-icon">🌤️</span>
+                        <span>Weather</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="bitcoin price">
+                        <span class="matrix-icon">🪙</span>
+                        <span>Bitcoin</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="latest tech news">
+                        <span class="matrix-icon">📰</span>
+                        <span>Tech News</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="read clipboard">
+                        <span class="matrix-icon">📋</span>
+                        <span>Clipboard</span>
+                    </button>
+                    <button class="matrix-btn" data-cmd="open calculator">
+                        <span class="matrix-icon">🔢</span>
+                        <span>Calculator</span>
+                    </button>
+                </div>
+
+                <!-- 🎓 AI AGENTS CURRICULUM MATRIX -->
+                <div class="panel-header" style="margin-top: 10px;">
+                    <h3>// 🎓 AI AGENTS CURRICULUM</h3>
+                    <span class="panel-tag">UNITS I-IV</span>
+                </div>
+                <div class="matrix-grid curriculum-grid">
+                    <button class="matrix-btn curriculum-btn" data-cmd="Explain Unit 1 Foundations of AI Agents and Azure AI Foundry">
+                        <span class="matrix-icon">📘</span>
+                        <span>Unit 1: Foundry</span>
+                    </button>
+                    <button class="matrix-btn curriculum-btn" data-cmd="Explain Unit 2 Building Intelligent Agent Workflows">
+                        <span class="matrix-icon">⚙️</span>
+                        <span>Unit 2: Workflows</span>
+                    </button>
+                    <button class="matrix-btn curriculum-btn" data-cmd="Explain Unit 3 Agent Development with Python and Semantic Kernel">
+                        <span class="matrix-icon">🐍</span>
+                        <span>Unit 3: AutoGen & SK</span>
+                    </button>
+                    <button class="matrix-btn curriculum-btn" data-cmd="Explain Unit 4 Multi-Agent Systems and Collaboration">
+                        <span class="matrix-icon">🤖</span>
+                        <span>Unit 4: Multi-Agent</span>
+                    </button>
+                    <button class="matrix-btn curriculum-btn" data-cmd="Give me a quiz question on AI Agents">
+                        <span class="matrix-icon">🎯</span>
+                        <span>Quiz Me</span>
+                    </button>
+                    <button class="matrix-btn curriculum-btn" data-cmd="Explain RAG and AutoGen in Unit 3">
+                        <span class="matrix-icon">💡</span>
+                        <span>RAG & Tools</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+cache/speech_*.mp3
+screenshots/screenshot_*.png
+.env
+.DS_Store
+Thumbs.db
